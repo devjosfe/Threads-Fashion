@@ -1,0 +1,48 @@
+services:
+  # Backend Service (Spring Boot)
+  - type: web
+    name: threads-fashion-backend
+    env: docker
+    plan: free
+    dockerContext: backend-spring
+    dockerfilePath: backend-spring/Dockerfile
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: MONGO_DB
+        value: test
+      - key: JWT_SECRET 
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: MAIL_USER
+        sync: false
+      - key: MAIL_PASS
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_FROM_EMAIL
+        value: royalyashwanth65@gmail.com
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_FROM_NUMBER
+        sync: false
+      - key: FRONTEND_URL
+        value: https://threads-fashion.vercel.app
+      - key: PORT
+        value: 8081
+
+  # Frontend Service (Static Web App)
+  - type: web
+    name: threads-fashion-frontend
+    env: static
+    plan: free
+    buildCommand: cd frontend && npm install && npm run build
+    publishPath: frontend/dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://threads-fashion-backend-1m77.onrender.com/api

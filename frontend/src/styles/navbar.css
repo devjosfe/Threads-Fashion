@@ -1,0 +1,783 @@
+/* ===============================
+   NAVBAR (PROFESSIONAL)
+   Based on Auth Design System
+   =============================== */
+@import url('https://fonts.googleapis.com/css2?family=Macondo&family=Playfair+Display:wght@700;900&display=swap');
+
+:root {
+    --navbar-height: 70px;
+    /* Slightly shorter for a sleeker look */
+    --navbar-bg: #000000;
+    /* Pure black as in image */
+    --navbar-border: rgba(255, 255, 255, 0.05);
+    --navbar-text: #ffffff;
+    --navbar-accent: #ffffff;
+    /* White dots/accents */
+    --navbar-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* ===============================
+   NAVBAR CONTAINER
+   =============================== */
+
+.navbar-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--navbar-height);
+    background: var(--navbar-bg);
+    border-bottom: 1px solid var(--navbar-border);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.navbar-wrapper.scrolled {
+    box-shadow: var(--navbar-shadow);
+}
+
+.navbar-inner {
+    width: 100%;
+    max-width: 100%;
+    /* Ensure it spans the full width */
+    height: 100%;
+    margin: 0;
+    padding: 0 1.5rem;
+    /* Standard comfortable padding from edges */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ===============================
+   LOGO
+   =============================== */
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-brand {
+    font-family: 'Macondo', cursive;
+    /* Macondo font as requested */
+    font-size: 1.8rem;
+    font-weight: 400;
+    /* Macondo is naturally bold/display */
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.nav-brand:hover {
+    color: #ffffff;
+}
+
+.nav-brand span {
+    color: #ef4444;
+    /* Red dot accent */
+}
+
+/* ===============================
+   NAVIGATION LINKS
+   =============================== */
+
+.desktop-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.nav-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* RIGHT SECTION */
+.nav-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    width: auto;
+}
+
+
+/* ===============================
+   SEARCH BAR (DESKTOP)
+   =============================== */
+
+.nav-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    max-width: 600px;
+    margin: 0 2rem;
+}
+
+.desktop-only {
+    display: flex;
+}
+
+.nav-search-center {
+    position: relative;
+    width: 100%;
+    max-width: 320px; /* Reduced from 450px to make it smaller/sleeker */
+    height: 36px; /* Reduced height for a more compact design */
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    padding: 0 0.75rem; /* Clean internal padding */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(8px);
+    box-sizing: border-box;
+}
+
+.nav-search-center:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.nav-search-center.focused {
+    background: rgba(255, 255, 255, 1);
+    border-color: rgba(255, 255, 255, 1);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1), 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.search-icon-left {
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0; /* Clear up inconsistent margins */
+    flex-shrink: 0;
+    transition: color 0.3s;
+}
+
+.nav-search-center.focused .search-icon-left {
+    color: #111111;
+}
+
+.nav-search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 0.875rem; /* Reduced from 0.95rem for better visual hierarchy */
+    padding: 0;
+    margin: 0 0.5rem; /* Spacing between left icon and text input */
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+.nav-search-center.focused .nav-search-input,
+.mobile-search-panel .nav-search-input {
+    color: #111111;
+}
+
+.nav-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.nav-search-center.focused .nav-search-input::placeholder,
+.mobile-search-panel .nav-search-input::placeholder {
+    color: rgba(17, 17, 17, 0.4);
+}
+
+.search-clear-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.25rem;
+    border-radius: 50%;
+    margin-right: -0.25rem; /* Standardised margin to align to the right edge */
+    flex-shrink: 0;
+}
+
+.search-clear-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #333;
+}
+
+/* ===============================
+   SEARCH RESULTS DROPDOWN
+   =============================== */
+
+.search-results-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    max-height: 500px;
+    overflow-y: auto;
+    z-index: 1001;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-result-group {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.search-group-header {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+    padding: 0.5rem 1rem 0.25rem;
+}
+
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s ease;
+    cursor: pointer;
+}
+
+.search-result-item:hover {
+    background: #f9fafb;
+}
+
+.search-result-image {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+    background: #f3f4f6;
+}
+
+.search-result-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.search-result-title {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #111827;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-result-price {
+    font-size: 0.85rem;
+    color: #4b5563;
+    margin-top: 0.2rem;
+    font-weight: 500;
+}
+
+.search-result-score {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #10b981;
+    background: #ecfdf5;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.search-view-all {
+    display: block;
+    width: 100%;
+    padding: 0.85rem;
+    text-align: center;
+    background: #f9fafb;
+    border: none;
+    color: #2563eb;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.search-view-all:hover {
+    background: #f3f4f6;
+}
+
+.search-empty-state {
+    padding: 3rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #9ca3af;
+    text-align: center;
+}
+
+.search-empty-state p {
+    margin: 1rem 0 0.25rem;
+    color: #374151;
+    font-weight: 500;
+}
+
+.search-empty-state span {
+    font-size: 0.85rem;
+}
+
+/* Shimmer Loading */
+.search-shimmer-container {
+    padding: 0.5rem 0;
+}
+
+.search-shimmer-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+}
+
+.search-shimmer-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: #f3f4f6;
+    animation: shimmer 1.5s infinite linear;
+    background: linear-gradient(to right, #f3f4f6 4%, #e5e7eb 25%, #f3f4f6 36%);
+    background-size: 1000px 100%;
+}
+
+.search-shimmer-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.search-shimmer-line {
+    height: 12px;
+    border-radius: 4px;
+    background: #f3f4f6;
+    animation: shimmer 1.5s infinite linear;
+    background: linear-gradient(to right, #f3f4f6 4%, #e5e7eb 25%, #f3f4f6 36%);
+    background-size: 1000px 100%;
+}
+
+.search-shimmer-line.wide { width: 70%; }
+.search-shimmer-line.narrow { width: 30%; }
+
+@keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+}
+
+/* ===============================
+   MOBILE SEARCH OVERLAY
+   =============================== */
+
+.mobile-search-trigger {
+    display: none;
+}
+
+.mobile-search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    display: flex;
+    align-items: flex-start;
+    animation: fadeIn 0.15s ease-out;
+}
+
+.mobile-search-panel {
+    width: 100%;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    max-height: 90vh;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.mobile-search-header {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    gap: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.mobile-search-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: #f3f4f6;
+    border-radius: 999px;
+    height: 36px; /* Matches desktop search bar height */
+    padding: 0 0.75rem;
+    box-sizing: border-box;
+}
+
+.mobile-search-input-wrap .search-icon-left {
+    color: #4b5563; /* High contrast icon on light background */
+}
+
+.mobile-search-close {
+    background: none;
+    border: none;
+    color: #4b5563;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.mobile-search-results {
+    overflow-y: auto;
+}
+
+
+/* ===============================
+   NAV ACTIONS
+   =============================== */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    /* Consistent tight gap between icons */
+}
+
+.nav-icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #ffffff;
+    padding: 0.25rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    transition: transform 0.2s ease;
+}
+
+.nav-icon-btn:hover {
+    color: var(--navbar-text);
+    transform: translateY(-1px);
+    opacity: 0.9;
+}
+
+.nav-signin-btn {
+    background: #ffffff;
+    color: #000000;
+    padding: 0.5rem 1.25rem;
+    border-radius: 9999px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-signin-btn:hover {
+    background: #f3f4f6;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background: #e74c3c;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    min-width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    padding: 2px;
+}
+
+/* ===============================
+   MEGA MENU DROPDOWN (Click-Based)
+   =============================== */
+.nav-dropdown-group {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.nav-link-wrapper {
+    padding: 0.5rem 0;
+    transition: opacity 0.2s;
+}
+
+.nav-link-wrapper:hover {
+    opacity: 0.8;
+}
+
+.dropdown-arrow {
+    transition: transform 0.3s ease;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.dropdown-arrow.rotate {
+    transform: rotate(180deg);
+}
+
+.nav-dropdown-content {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 220px;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    padding: 0.5rem 0;
+    display: none;
+    /* Hidden by default */
+    flex-direction: column;
+    z-index: 1000;
+    margin-top: 0.5rem;
+    animation: fadeIn 0.15s ease-out;
+}
+
+/* Show class toggled by React */
+.nav-dropdown-content.show {
+    display: flex;
+}
+
+.nav-dropdown-item {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    color: #2c3e50;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background 0.2s, color 0.2s;
+    border-left: 2px solid transparent;
+}
+
+.nav-dropdown-item:hover {
+    background: #f8f9fa;
+    color: #000;
+    border-left-color: #000;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===============================
+   MOBILE MENU
+   =============================== */
+
+.navbar-mobile-toggle {
+    display: none;
+    /* handled by Tailwind usually, but here for legacy */
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: var(--navbar-text);
+}
+
+/* ===============================
+   RESPONSIVE
+   =============================== */
+
+@media (max-width: 1024px) {
+    .navbar-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .desktop-links,
+    .desktop-only {
+        display: none !important;
+        /* Force hide desktop links and center search */
+    }
+
+    .mobile-menu-trigger,
+    .mobile-search-trigger {
+        display: flex !important;
+        /* Force show hamburger and search icon */
+    }
+
+    .nav-left {
+        gap: 1rem;
+    }
+}
+
+@media (min-width: 1025px) {
+    .mobile-menu-trigger,
+    .mobile-search-trigger {
+        display: none !important;
+    }
+
+    .desktop-links,
+    .desktop-only {
+        display: flex !important;
+    }
+}
+
+/* ===============================
+   MOBILE - HIDE NAVBAR, SHOW BOTTOM BAR
+   =============================== */
+
+/* ===============================
+   MOBILE - SHOW NAVBAR, BUT HIDE DESKTOP LINKS
+   =============================== */
+
+@media (max-width: 768px) {
+    .navbar-wrapper {
+        display: flex;
+        padding: 0;
+    }
+
+    .navbar-inner {
+        padding: 0 0.75rem;
+        display: flex;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .nav-left {
+        gap: 0.5rem !important;
+    }
+
+    .nav-brand {
+        font-size: 1.3rem; /* Slightly smaller for all mobiles */
+    }
+
+    /* Actions positioning and sizing */
+    .nav-right {
+        gap: 0.35rem; /* Tighter gap */
+        width: auto;
+        justify-content: flex-end;
+        padding-right: 0;
+    }
+
+    .nav-actions {
+        gap: 0.35rem !important; /* Visual gap tight */
+    }
+
+    /* Shrink the size of icon buttons on mobile */
+    .nav-icon-btn {
+        padding: 0.35rem !important;
+    }
+
+    .nav-icon-btn svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    /* Shrink the cart badge to match the smaller icon */
+    .cart-badge {
+        top: -3px;
+        right: -6px;
+        min-width: 14px;
+        height: 14px;
+        font-size: 0.55rem;
+        padding: 1px;
+    }
+
+    /* Shrink the sign in button on mobile */
+    .nav-signin-btn {
+        display: inline-flex !important;
+        padding: 0.35rem 0.75rem !important;
+        font-size: 0.75rem !important;
+        font-weight: 600 !important; /* Slightly less heavy to look cleaner */
+        letter-spacing: 0.02em !important;
+        min-height: 32px !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .mobile-hidden {
+        display: none !important;
+    }
+}
+
+/* Specific overrides for smaller phone screens (under 400px) */
+@media (max-width: 400px) {
+    .navbar-inner {
+        padding: 0 0.5rem;
+    }
+
+    .nav-brand {
+        font-size: 1.15rem; /* More compact logo */
+    }
+
+    .nav-right {
+        gap: 0.2rem;
+    }
+
+    .nav-actions {
+        gap: 0.2rem !important;
+    }
+
+    .nav-icon-btn {
+        padding: 0.25rem !important;
+    }
+
+    .nav-icon-btn svg {
+        width: 16px !important;
+        height: 16px !important;
+    }
+
+    .nav-signin-btn {
+        padding: 0.25rem 0.5rem !important;
+        font-size: 0.68rem !important;
+        min-height: 28px !important;
+        letter-spacing: 0.01em !important;
+    }
+
+    .cart-badge {
+        top: -4px;
+        right: -5px;
+        min-width: 12px;
+        height: 12px;
+        font-size: 0.5rem;
+    }
+}
+
+/* Force hide mobile menu trigger on profile page - targeting via body attribute set in JS or local check */
+.mobile-menu-trigger[style*="display: none"] {
+    display: none !important;
+}
